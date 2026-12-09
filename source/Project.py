@@ -205,7 +205,7 @@ class Project(ProjectConfig):
             print(executable_name_with_args, " | ", proc.build_directory)
             if isinstance(executable_name_with_args, tuple):
                 proc.output_name = executable_name_with_args[0]
-                proc.run(executable_name_with_args[1])
+                self.executable_test_ok_count += int(proc.run(executable_name_with_args[1]))
             else:
                 proc.output_name = executable_name_with_args
                 self.executable_test_ok_count += int(proc.run(True))
