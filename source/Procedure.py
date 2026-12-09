@@ -87,7 +87,5 @@ class Procedure(ProcedureConfig):
         except Exception as e:
             if should_succeed:
                 WARN_PRINT(f"Error running executable '{self.output_name}': {e}")
-            else:
-                print(f"Expected error triggered while running '{self.output_name}' : {e}")
         finally:
             os.chdir(cached_current_directory)
