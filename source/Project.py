@@ -196,9 +196,14 @@ class Project(ProjectConfig):
         watcher.start()
         for i in range(initial_range):
             executable_name_with_args = self.project_executable_names.pop(0)
-            proc = self.executable_procedures[i]
-            proc.output_name = executable_name_with_args
-            proc.run()
+            if isinstance(executable_name_with_args, tuple):
+                proc = self.executable_procedures[i]
+                proc.output_name = executable_name_with_args[0]
+                proc.run(executable_name_with_args[1])
+            else:
+                proc = self.executable_procedures[i]
+                proc.output_name = executable_name_with_args
+                proc.run(True)
 
         watcher.stop()
 
