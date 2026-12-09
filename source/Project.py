@@ -208,11 +208,11 @@ class Project(ProjectConfig):
                 proc.run(executable_name_with_args[1])
             else:
                 proc.output_name = executable_name_with_args
-                proc.run(True)
+                self.executable_test_ok_count += int(proc.run(True))
 
         watcher.stop()
-        if self.executable_test_ok_count == self.executable_procedures:
-            WARN_PRINT(f"C_BUILD Test Results: {self.executable_test_ok_count}/{len(self.executable_procedures)}")
+        if self.executable_test_ok_count != initial_range:
+            WARN_PRINT(f"C_BUILD Test Results: {self.executable_test_ok_count}/{initial_range}")
         else:
             FORMAT_PRINT(f"{GREEN}C_BUILD Test ALL PASSED{DEFAULT}")
 
