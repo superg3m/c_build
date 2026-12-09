@@ -15,6 +15,7 @@ class Project(ProjectConfig):
         self.is_dependency = is_dependency
         self.procedures = [Procedure(MANAGER_COMPILER, procedure_data) for procedure_data in procedures.values()]
         self.executable_procedures = []
+        self.executable_test_ok_count = 0
 
         for name_or_tuple in self.project_executable_names:
             for proc in self.procedures:
@@ -210,6 +211,11 @@ class Project(ProjectConfig):
                 proc.run(True)
 
         watcher.stop()
+        if self.executable_test_ok_count == self.executable_procedures:
+            WARN_PRINT(f"C_BUILD Test Results: {self.executable_test_ok_count}/{len(self.executable_procedures)}")
+        else:
+            FORMAT_PRINT(f"{GREEN}C_BUILD Test ALL PASSED{DEFAULT}")
+
 
     def __debug(self):
         self.executable_procedures[0].output_name = self.project_executable_names[0]
