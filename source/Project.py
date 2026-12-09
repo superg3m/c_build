@@ -198,7 +198,6 @@ class Project(ProjectConfig):
             executable_name_with_args = self.project_executable_names.pop(0)
             if isinstance(executable_name_with_args, tuple):
                 proc = self.executable_procedures[i]
-                print("FLKSDJFKDSFSKLDSJF: ", executable_name_with_args)
                 proc.output_name = executable_name_with_args[0]
                 proc.run(executable_name_with_args[1])
             else:

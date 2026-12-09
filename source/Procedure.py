@@ -69,6 +69,7 @@ class Procedure(ProcedureConfig):
         try:
             os.chdir(self.build_directory)
             args: list[str] = self.output_name.split(" ")
+            print("ARDSLKGJSDKLGKDSLG: ", args)
             executable_name = args.pop(0) # Remove executable name
             executable_path = os.path.join('.', executable_name) if not IS_WINDOWS() else f".\\{executable_name}"
             command = [executable_path] + args
