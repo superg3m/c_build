@@ -25,12 +25,12 @@ class Dependency:
 class ProjectConfig:
     def __init__(self, project_name: str, project_dependencies: Optional[List[Dependency]] = None,
                  project_debug_with_visual_studio: bool = True, project_rebuild_project_dependencies: bool = False,
-                 project_executable_names: Optional[List[str]|List[Tuple[str, bool]]] = None):
+                 project_executable_names: Optional[List[str|Tuple[str, bool]]] = None):
         self.project_name: str = project_name
         self.project_dependencies: List[Dependency] = project_dependencies or []
         self.project_debug_with_visual_studio: bool = project_debug_with_visual_studio
         self.project_rebuild_project_dependencies: bool = project_rebuild_project_dependencies
-        self.project_executable_names: List[str] | List[Tuple[str, bool]] = project_executable_names or []
+        self.project_executable_names: List[str|Tuple[str, bool]] = project_executable_names or []
 
     def __repr__(self):
         return json.dumps(self.__dict__, indent=4, default=lambda o: o.__dict__)
