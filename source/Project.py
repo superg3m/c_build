@@ -16,10 +16,14 @@ class Project(ProjectConfig):
         self.procedures = [Procedure(MANAGER_COMPILER, procedure_data) for procedure_data in procedures.values()]
         self.executable_procedures = []
 
-        for name in self.project_executable_names:
+        for name_or_tuple in self.project_executable_names:
             for proc in self.procedures:
-                if proc.output_name in name:
-                    self.executable_procedures.append(proc)
+                if isinstance(name_or_tuple, tuple):
+                    if proc.output_name in name_or_tuple[0]:
+                        self.executable_procedures.append(proc)
+                else:
+                    if proc.output_name in name_or_tuple:
+                        self.executable_procedures.append(proc)
 
 
         self.build_type = C_BUILD_BUILD_TYPE()
