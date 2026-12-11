@@ -202,7 +202,6 @@ class Project(ProjectConfig):
         for i in range(initial_range):
             executable_name_with_args = self.project_executable_names.pop(0)
             proc = self.executable_procedures[i]
-            print(executable_name_with_args, " | ", proc.build_directory)
             if isinstance(executable_name_with_args, tuple):
                 proc.output_name = executable_name_with_args[0]
                 ok, err = proc.run(executable_name_with_args[1])
