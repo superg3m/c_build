@@ -21,9 +21,13 @@ class Project(ProjectConfig):
                 if isinstance(name_or_tuple, tuple):
                     if proc.output_name in name_or_tuple[0]:
                         self.executable_procedures.append(proc)
+                    else:
+                        WARN_PRINT(f"{name_or_tuple[0]} not found in procedures")
                 else:
                     if proc.output_name in name_or_tuple:
                         self.executable_procedures.append(proc)
+                    else:
+                        WARN_PRINT(f"{name_or_tuple} not found in procedures")
 
 
         self.build_type = C_BUILD_BUILD_TYPE()
