@@ -17,18 +17,22 @@ class Project(ProjectConfig):
         self.executable_procedures = []
 
         for name_or_tuple in self.project_executable_names:
+            found = False
             for proc in self.procedures:
                 if isinstance(name_or_tuple, tuple):
                     if proc.output_name in name_or_tuple[0]:
+                        found = True
                         self.executable_procedures.append(proc)
-                    else:
-                        WARN_PRINT(f"{name_or_tuple[0]} not found in procedures")
                 else:
                     if proc.output_name in name_or_tuple:
+                        found = True
                         self.executable_procedures.append(proc)
-                    else:
-                        WARN_PRINT(f"{name_or_tuple} not found in procedures")
 
+            if not found:
+                if isinstance(name_or_tuple, tuple):
+                    WARN_PRINT(f"{name_or_tuple[0]} not found in procedures")
+                else:
+                    WARN_PRINT(f"{name_or_tuple} not found in procedures")
 
         self.build_type = C_BUILD_BUILD_TYPE()
         self.serialized_name = f"c_build_dependency_cache_{self.MANAGER_COMPILER.compiler_name}_{self.build_type}.json"
