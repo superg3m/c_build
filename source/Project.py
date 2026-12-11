@@ -216,7 +216,7 @@ class Project(ProjectConfig):
 
         watcher.stop()
         if len(failed) != 0:
-            WARN_PRINT(f"C_BUILD Test Results: {len(failed)}/{initial_range}")
+            WARN_PRINT(f"C_BUILD Test Results: {initial_range - len(failed)}/{initial_range}")
             for f, err in failed:
                 WARN_PRINT(f"\t{f}: {err}")
         else:
