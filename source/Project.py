@@ -23,10 +23,12 @@ class Project(ProjectConfig):
                     if proc.output_name in name_or_tuple[0]:
                         found = True
                         self.executable_procedures.append(proc)
+                        break
                 else:
                     if proc.output_name in name_or_tuple:
                         found = True
                         self.executable_procedures.append(proc)
+                        break
 
             if not found:
                 if isinstance(name_or_tuple, tuple):
