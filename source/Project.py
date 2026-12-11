@@ -184,7 +184,7 @@ class Project(ProjectConfig):
                 f"Got: {self.project_executable_names} | Expected: {[proc.output_name for proc in self.procedures]}")
             sys.exit(1)
 
-        initial_range = len(self.project_executable_names)
+        initial_range = len(self.executable_procedures)
 
         def on_file_change(original_directory, proc: Procedure, file_name: str):
             print(f"File changed: {file_name}")
