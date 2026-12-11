@@ -64,7 +64,7 @@ class Procedure(ProcedureConfig):
         finally:
             os.chdir(cached_current_directory)
 
-    def run(self, should_succeed: bool) -> bool:
+    def run(self, should_succeed: bool) -> Tuple[bool, Exception|None]:
         cached_current_directory = os.getcwd()
         try:
             os.chdir(self.build_directory)
@@ -82,7 +82,7 @@ class Procedure(ProcedureConfig):
             else:
                 print(f"Process took: {GREEN}{elapsed_time:.2f}{DEFAULT} seconds")
 
-            return should_succeed
+            return should_succeed, None
         except FileNotFoundError:
             FATAL_PRINT(f"Executable '{self.output_name}' not found in directory '{self.build_directory}'")
             exit(-1)
@@ -90,6 +90,6 @@ class Procedure(ProcedureConfig):
             if should_succeed:
                 WARN_PRINT(f"Error running executable '{self.output_name}': {e}")
 
-            return not should_succeed
+            return not should_succeed, e
         finally:
             os.chdir(cached_current_directory)

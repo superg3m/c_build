@@ -15,7 +15,6 @@ class Project(ProjectConfig):
         self.is_dependency = is_dependency
         self.procedures = [Procedure(MANAGER_COMPILER, procedure_data) for procedure_data in procedures.values()]
         self.executable_procedures = []
-        self.executable_test_ok_count = 0
 
         for name_or_tuple in self.project_executable_names:
             for proc in self.procedures:
@@ -197,6 +196,7 @@ class Project(ProjectConfig):
             finally:
                 os.chdir(cached_current_directory)
 
+        failed = []
         watcher = FileWatcher(os.getcwd(), self.procedures, on_file_change)
         watcher.start()
         for i in range(initial_range):
@@ -205,14 +205,20 @@ class Project(ProjectConfig):
             print(executable_name_with_args, " | ", proc.build_directory)
             if isinstance(executable_name_with_args, tuple):
                 proc.output_name = executable_name_with_args[0]
-                self.executable_test_ok_count += int(proc.run(executable_name_with_args[1]))
+                ok, err = proc.run(executable_name_with_args[1])
+                if not ok:
+                    failed.append((proc.output_name, err))
             else:
                 proc.output_name = executable_name_with_args
-                self.executable_test_ok_count += int(proc.run(True))
+                ok, err = proc.run(True)
+                if not ok:
+                    failed.append((proc.output_name, err))
 
         watcher.stop()
-        if self.executable_test_ok_count != initial_range:
-            WARN_PRINT(f"C_BUILD Test Results: {self.executable_test_ok_count}/{initial_range}")
+        if len(failed) != 0:
+            WARN_PRINT(f"C_BUILD Test Results: {len(failed)}/{initial_range}")
+            for f, err in failed:
+                WARN_PRINT(f"\t{f}: {err}")
         else:
             FORMAT_PRINT(f"{GREEN}C_BUILD Test ALL PASSED{DEFAULT}")
 
